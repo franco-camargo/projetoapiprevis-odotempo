@@ -1,0 +1,144 @@
+* { /* Reseta as margens e paddings de todos os elementos */
+  margin: 0; /* Remove margem padrão */
+  padding: 0; /* Remove espaçamento interno padrão */
+  box-sizing: border-box; /* Inclui bordas e paddings no cálculo da largura/altura total */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define fonte padrão moderna */
+} /* Fim da regra global */
+
+body { /* Estilos do corpo do documento */
+  min-height: 100vh; /* Garante que o corpo ocupe 100% da altura da tela */
+  background: linear-gradient(135deg, #1e3c72, #2a5298); /* Gradiente de fundo padrão caso o script falhe */
+  color: #fff; /* Define a cor do texto padrão para branco */
+  display: flex; /* Utiliza Flexbox para centralização */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  overflow-x: hidden; /* Oculta barras de rolagem horizontais causadas por animações */
+  position: relative; /* Permite posicionamento absoluto dos elementos filhos */
+} /* Fim da regra do body */
+
+#background-animation { /* Camada onde os efeitos de tempo serão injetados */
+  position: fixed; /* Fixa o container em toda a extensão da tela */
+  top: 0; /* Alinha no topo */
+  left: 0; /* Alinha à esquerda */
+  width: 100%; /* Ocupa 100% da largura */
+  height: 100%; /* Ocupa 100% da altura */
+  z-index: 1; /* Posiciona atrás do conteúdo principal */
+  pointer-events: none; /* Garante que o usuário possa clicar nos botões através desta camada */
+} /* Fim da animação de fundo */
+
+.container { /* Estilo da caixa principal do aplicativo */
+  position: relative; /* Mantém o conteúdo acima do background animado */
+  z-index: 2; /* Garante prioridade no clique frente ao background */
+  background: rgba(255, 255, 255, 0.15); /* Fundo translúcido (efeito Glassmorphism) */
+  backdrop-filter: blur(12px); /* Desfoca o fundo animado atrás da caixa */
+  padding: 2rem; /* Espaçamento interno da caixa */
+  border-radius: 16px; /* Cantos arredondados */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra externa profunda */
+  width: 90%; /* Largura relativa para telas menores */
+  max-width: 700px; /* Largura máxima fixa em telas grandes */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Borda fina semitransparente */
+} /* Fim da classe container */
+
+header { /* Estilo do título e subtítulo */
+  text-align: center; /* Centraliza o texto */
+  margin-bottom: 1.5rem; /* Espaço abaixo do cabeçalho */
+} /* Fim do header */
+
+.search-panel { /* Painel que engloba os campos de seleção */
+  display: flex; /* Organização flexível */
+  flex-direction: column; /* Empilha os campos verticalmente */
+  gap: 1rem; /* Espaçamento constante entre os campos */
+} /* Fim do search-panel */
+
+.select-group { /* Agrupamento do label com o input/select */
+  display: flex; /* Flexbox para alinhar texto e campo */
+  flex-direction: column; /* Label acima do campo */
+  gap: 0.3rem; /* Pequeno espaço entre label e select */
+} /* Fim do select-group */
+
+select, input, button { /* Estilização padronizada para controles de formulário */
+  padding: 0.8rem; /* Espaçamento interno confortável para toque */
+  border-radius: 8px; /* Cantos levemente arredondados */
+  border: none; /* Remove bordas padrão */
+  font-size: 1rem; /* Tamanho legível de fonte */
+  outline: none; /* Remove o contorno azul padrão ao focar */
+} /* Fim dos formulários */
+
+select, input { /* Especificidades para entradas de texto e menus */
+  background: rgba(255, 255, 255, 0.9); /* Fundo branco levemente transparente */
+  color: #333; /* Texto escuro para alto contraste */
+} /* Fim do estilo select/input */
+
+select:disabled { /* Estilização visual para botões/selects desabilitados */
+  opacity: 0.6; /* Transparência para indicar desativação */
+  cursor: not-allowed; /* Cursor de bloqueio */
+} /* Fim da regra de desabilitado */
+
+button { /* Estilização do botão de acionamento */
+  background: #00d2ff; /* Cor azul vibrante */
+  color: #fff; /* Texto branco */
+  font-weight: bold; /* Texto em negrito */
+  cursor: pointer; /* Transforma o ponteiro do mouse em mãozinha */
+  transition: background 0.3s ease; /* Transição suave na cor de fundo ao passar o mouse */
+  margin-top: 0.5rem; /* Margem superior para separar dos seletores */
+} /* Fim do botão */
+
+button:hover { /* Estado hover do botão */
+  background: #0086ad; /* Escurece o tom de azul ao passar o mouse */
+} /* Fim do hover */
+
+.weather-card { /* Card de resultado das previsões */
+  margin-top: 2rem; /* Separa do painel de busca */
+  padding-top: 1.5rem; /* Espaço interno superior */
+  border-top: 1px solid rgba(255, 255, 255, 0.3); /* Linha divisória sutil */
+} /* Fim do weather-card */
+
+.weather-header { /* Alinhamento do texto e imagem de exibição */
+  display: flex; /* Flexbox para layout lado a lado */
+  justify-content: space-between; /* Empurra texto para a esquerda e imagem para a direita */
+  align-items: center; /* Alinha ambos no centro verticalmente */
+  margin-bottom: 1.5rem; /* Espaço até o gráfico */
+} /* Fim do weather-header */
+
+.weather-image-container img { /* Estilo da imagem de condição climática */
+  width: 100px; /* Largura fixa do ícone do clima */
+  height: 100px; /* Altura fixa do ícone do clima */
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); /* Sombra para destacar a imagem do fundo */
+} /* Fim do weather-image-container */
+
+.chart-container { /* Container para o gráfico Chart.js */
+  background: rgba(0, 0, 0, 0.2); /* Fundo escurecido translúcido para leitura clara do gráfico */
+  padding: 1rem; /* Espaço interno */
+  border-radius: 12px; /* Cantos arredondados do painel do gráfico */
+} /* Fim do chart-container */
+
+/* --- ANIMAÇÕES DE FUNDO DINÂMICAS --- */
+
+.rain-drop { /* Gotas de chuva geradas via JS */
+  position: absolute; /* Posição absoluta sobreposta na tela */
+  background: rgba(255, 255, 255, 0.6); /* Cor de gota d'água semitransparente */
+  width: 1px; /* Espessura fina da gota */
+  height: 20px; /* Comprimento da gota */
+  animation: fall linear infinite; /* Aplica a animação de queda contínua */
+} /* Fim da gota de chuva */
+
+@keyframes fall { /* Animação de queda de chuva */
+  0% { transform: translateY(-10vh); } /* Inicia acima do topo da tela */
+  100% { transform: translateY(105vh); } /* Finaliza abaixo do final da tela */
+} /* Fim dos keyframes fall */
+
+.sun-glow { /* Animação de Sol radiante */
+  position: absolute; /* Posição absoluta no fundo */
+  top: 50px; /* Posição a partir do topo */
+  right: 50px; /* Posição a partir da direita */
+  width: 120px; /* Largura da esfera solar */
+  height: 120px; /* Altura da esfera solar */
+  border-radius: 50%; /* Torna o elemento um círculo perfeito */
+  background: radial-gradient(circle, #ffd700 0%, rgba(255,215,0,0) 70%); /* Efeito de brilho radiante amarelo/dourado */
+  animation: pulse 3s ease-in-out infinite alternate; /* Pulsação suave */
+} /* Fim do sun-glow */
+
+@keyframes pulse { /* Animação para expandir o brilho do sol */
+  0% { transform: scale(1); opacity: 0.8; } /* Tamanho normal */
+  100% { transform: scale(1.3); opacity: 1; } /* Expansão e brilho máximo */
+} /* Fim do pulse */

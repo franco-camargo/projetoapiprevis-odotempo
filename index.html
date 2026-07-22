@@ -1,0 +1,66 @@
+<!DOCTYPE html> <!-- Define o documento como HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página como Português do Brasil -->
+<head> <!-- Inicio do cabeçalho com metadados e links externos -->
+  <meta charset="UTF-8"> <!-- Define a codificação de caracteres como UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Garante responsividade em dispositivos móveis -->
+  <title>Previsão do Tempo Profissional</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="style.css"> <!-- Importa o arquivo de estilos CSS externo -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Importa a biblioteca Chart.js para renderizar gráficos -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Inicio do corpo da página -->
+
+  <div id="background-animation"></div> <!-- Container absoluto onde serão renderizadas as animações de fundo -->
+
+  <main class="container"> <!-- Container principal centralizado da landing page -->
+    <header> <!-- Cabeçalho do conteúdo principal -->
+      <h1>Previsão do Tempo</h1> <!-- Título principal da landing page -->
+      <p>Consultas meteorológicas em tempo real com Open-Meteo</p> <!-- Subtítulo explicativo -->
+    </header> <!-- Fim do cabeçalho -->
+
+    <section class="search-panel"> <!-- Seção dos seletores de localização -->
+      <div class="select-group"> <!-- Agrupador do campo de País -->
+        <label for="select-country">País:</label> <!-- Rótulo para o menu de países -->
+        <select id="select-country"> <!-- Elemento de seleção do país -->
+          <option value="">Selecione um País...</option> <!-- Opção neutra padrão -->
+        </select> <!-- Fim do seletor de país -->
+      </div> <!-- Fim do agrupador de país -->
+
+      <div class="select-group" id="state-group"> <!-- Agrupador do campo de Estado/Província/Região -->
+        <label for="select-state">Estado / Província / Região:</label> <!-- Rótulo adaptado para todos os países -->
+        <select id="select-state" disabled> <!-- Elemento de seleção do estado/região (inicia desabilitado até selecionar o país) -->
+          <option value="">Selecione primeiro o País</option> <!-- Opção neutra inicial -->
+        </select> <!-- Fim do seletor de estado -->
+      </div> <!-- Fim do agrupador de estado -->
+
+      <div class="select-group"> <!-- Agrupador do campo de Cidade -->
+        <label for="select-city">Cidade:</label> <!-- Rótulo do campo de cidade -->
+        <select id="select-city" disabled> <!-- Seletor dinâmico de cidades (inicia desabilitado) -->
+          <option value="">Selecione primeiro o Estado / Região</option> <!-- Mensagem instruindo a seleção -->
+        </select> <!-- Fim do seletor de cidade -->
+      </div> <!-- Fim do agrupador de cidade -->
+
+      <button id="btn-search">Consultar Clima</button> <!-- Botão para acionar a requisição da previsão -->
+    </section> <!-- Fim da seção de seletores -->
+
+    <section class="weather-card" id="weather-card" style="display: none;"> <!-- Card de resultados (inicialmente oculto) -->
+      <div class="weather-header"> <!-- Cabeçalho do card do clima -->
+        <div class="location-info"> <!-- Container das informações de texto da cidade -->
+          <h2 id="city-name">--</h2> <!-- Nome da cidade selecionada -->
+          <p id="weather-description">--</p> <!-- Condição meteorológica atual (ex: Ensolarado) -->
+          <h3 id="current-temp">--°C</h3> <!-- Temperatura atual destacada -->
+        </div> <!-- Fim das informações da localidade -->
+        
+        <div class="weather-image-container"> <!-- Campo de imagem configurado no layout -->
+          <img id="weather-icon" src="" alt="Ícone da Condição Climática"> <!-- Imagem/Ícone representativo do clima -->
+        </div> <!-- Fim do container de imagem -->
+      </div> <!-- Fim do cabeçalho do card -->
+
+      <div class="chart-container"> <!-- Container reservado para o gráfico da semana -->
+        <canvas id="weekly-chart"></canvas> <!-- Elemento Canvas manipulado pelo Chart.js para o gráfico de 7 dias -->
+      </div> <!-- Fim do container do gráfico -->
+    </section> <!-- Fim do card de resultados -->
+  </main> <!-- Fim do container principal -->
+
+  <script src="script.js"></script> <!-- Importa o script JavaScript contendo a lógica e as integrações da API -->
+</body> <!-- Fim do corpo da página -->
+</html> <!-- Fim do documento HTML -->
